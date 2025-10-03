@@ -1,0 +1,124 @@
+/* Wrapper */
+.shelf-wrapper {
+  position: relative;
+  min-height: 100vh;
+  background: #121212;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Logo */
+#logo {
+  height: 300px;
+  width: 300px;
+  margin-left: 100px;
+  z-index: 1;
+  position: relative;
+  margin-top: 30px;
+}
+
+/* Grid Layout */
+.shelf-grid {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 80px;
+  gap: 20px;
+}
+
+/* Columns */
+.shelf-column1,
+.shelf-column2 {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2; /* Ensure boxes appear in front of logo */
+}
+
+/* Box/Card Styling */
+.shelf-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #1f1f1f;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(-40px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3),
+              0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Glow Effect */
+.shelf-box:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.6),
+              0 6px 16px rgba(0, 0, 0, 0.6);
+}
+
+/* Animate In */
+@keyframes slideFromLogo {
+  0% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.9);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-in {
+  animation: slideFromLogo 0.6s ease-out forwards;
+}
+
+/* Optional: Staggered animation delays */
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.3s;
+}
+.delay-3 {
+  animation-delay: 0.5s;
+}
+.delay-4 {
+  animation-delay: 0.7s;
+}
+
+/* Icons */
+.shelf-icon {
+  font-size: 22px;
+  color: #00ffff;
+  margin-top: 2px;
+}
+
+/* Headings & Text */
+.shelf-box h3 {
+  margin: 0px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.shelf-box p {
+  margin: 2px 0px 0px 0px;
+  color: #cccccc;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .shelf-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #logo {
+    margin: 0 auto;
+  }
+}

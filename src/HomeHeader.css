@@ -1,0 +1,31 @@
+.home-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #ffffff; /* light theme */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.dark-theme .home-header {
+  background-color: #1f1f1f; /* dark theme */
+  color: #fff;
+}
+
+.header-left .icon,
+.header-right .theme-btn {
+  margin-right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: inherit;
+}
+
+.theme-btn {
+  background: none;
+  border: none;
+  outline: none;
+}

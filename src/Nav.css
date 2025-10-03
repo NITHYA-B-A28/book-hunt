@@ -1,0 +1,208 @@
+/* Container to hold both navbars */
+.navbar-container {
+  width: 100%;
+  position: relative;
+  font-family: Arial, sans-serif;
+}
+
+/* Common styles for both navbars */
+.navbar-top,
+.navbar-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  left: 29px;
+  z-index: 1000;
+  /* background-color: rgb(37, 40, 40); */
+}
+
+/* 🔹 Search bar with 3D effect */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #b4f2fa; /* blue background */
+  border-radius: 25px;
+  padding: 4px 8px;
+  width: 80%;
+  max-width: 400px;
+  border: 1px solid #888;
+  overflow: hidden;
+
+  /* 3D shadow effect */
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3),
+              -3px -3px 8px rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease-in-out;
+}
+
+.search-bar:hover {
+  box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.4),
+              -4px -4px 10px rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Input inside search bar */
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 6px 10px;
+  font-size: 14px;
+  border-radius: 20px;
+  background: #b4f2fa;
+  color: #141616;
+}
+
+.search-bar input:focus {
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2),
+              inset -2px -2px 5px rgba(255, 255, 255, 0.3);
+  background: #a7e6ef; /* lighter blue on focus */
+}
+
+.search-bar input::placeholder {
+  color: #1f1c1c;
+}
+
+/* Search button/icon */
+.search-bar button {
+  background: #b4f2fa;
+  border: none;
+  cursor: pointer;
+  color: #404747;
+  font-size: 16px;
+  padding: 8px;
+  border-radius: 50%;
+  margin-left: 5px;
+
+  /* floating 3D effect */
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3),
+              -2px -2px 6px rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease-in-out;
+}
+
+.search-bar button:hover {
+  background: #333;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Bottom navbar styling */
+.navbar-bottom {
+  bottom: 0;
+  border-top: 1px solid #070707;
+}
+
+/* Icons inside top navbar */
+.navbar-top .icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #b4f2fa;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.navbar-top .icon:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* Theme toggle button */
+.theme-btn {
+  font-size: 20px;
+  cursor: pointer;
+  color: #b4f2fa;
+  background: none;
+  padding: 8px;
+  border-radius: 50%;
+  border: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.theme-btn:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* Bottom navbar links */
+.navbar-bottom .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  font-size: 12px;
+  color: #b4f2fa;
+  transition: color 0.3s ease;
+}
+
+.navbar-bottom .nav-item .icon {
+  font-size: 20px;
+  cursor: pointer;
+  color: #b4f2fa;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.navbar-bottom .nav-item:hover .icon {
+  background-color: #333;
+  color: white;
+}
+
+.navbar-bottom .nav-item span {
+  margin-top: 4px;
+  color: #b4f2fa;
+  transition: color 0.3s ease;
+}
+
+.navbar-bottom .nav-item:hover span {
+  color: white;
+}
+
+.navbar-bottom .nav-item.active {
+  color: #b4f2fa;
+}
+
+/* 🔹 Dark theme */
+body.dark-theme {
+  background-color: rgb(94, 104, 104);
+  color: #828080;
+}
+
+body.dark-theme .navbar-top,
+body.dark-theme .navbar-bottom {
+  background: #6b6868;
+  border-color: #adaaaa;
+}
+
+body.dark-theme .nav-item,
+body.dark-theme .icon,
+body.dark-theme .theme-btn {
+  color: #b4f2fa;
+}
+
+/* Dark theme search bar */
+body.dark-theme .search-bar {
+  background: #b4f2fa; /* stays blue */
+}
+
+body.dark-theme .search-bar input {
+  background: #444;
+  color: #b4f2fa;
+}
+
+body.dark-theme .search-bar input::placeholder {
+  color: #bbb;
+}
+
+body.dark-theme .search-bar button {
+  background: #444;
+  color: #b4f2fa;
+}
+
+body.dark-theme .search-bar button:hover {
+  color: white;
+}
